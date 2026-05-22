@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติส่วนตัว - น้องแพม</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .avatar-container {
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            bottom: -55px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .avatar-container i {
+            font-size: 55px;
+            color: #0ea5e9;
+        }
+
+        .card-body {
+            padding: 75px 30px 40px 30px;
+            text-align: center;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .nickname {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 600;
+            background: #e0f2fe;
+            padding: 4px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .info-list {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .info-item:hover {
+            background: #f1f5f9;
+        }
+
+        .info-item i {
+            font-size: 18px;
+            color: #0ea5e9;
+            width: 35px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #475569;
+            width: 100px;
+        }
+
+        .info-value {
+            color: #334155;
+            flex: 1;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="card-header">
+            <div class="avatar-container">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <h1 class="name">ด.ญ.วิชญาพร อภิชัย</h1>
+            <span class="nickname">ชื่อเล่น: น้องแพม</span>
+
+            <div class="info-list">
+                <div class="info-item">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span class="info-label">วันเกิด</span>
+                    <span class="info-value">14 ธันวาคม 2554</span>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-bowl-rice"></i>
+                    <span class="info-label">อาหารที่ชอบ</span>
+                    <span class="info-value">มาม่า 🍜</span>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-palette"></i>
+                    <span class="info-label">สีที่ชอบ</span>
+                    <span class="info-value" style="color: #0ea5e9; font-weight: bold;">สีฟ้า 💙</span>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>ยินดีที่ได้รู้จักค่ะ ✨</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
