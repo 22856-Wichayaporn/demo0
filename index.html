@@ -3,187 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ประวัติส่วนตัว - น้องแพม</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Profile Card - ด.ญ.วิชญาพร อภิชัย</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Sarabun', sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .profile-card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15);
-            width: 100%;
-            max-width: 450px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-
-        .profile-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card-header {
-            background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
-            height: 140px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            position: relative;
-        }
-
-        .avatar-container {
-            width: 110px;
-            height: 110px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: absolute;
-            bottom: -55px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .avatar-container i {
-            font-size: 55px;
-            color: #0ea5e9;
-        }
-
-        .card-body {
-            padding: 75px 30px 40px 30px;
-            text-align: center;
-        }
-
-        .name {
-            font-size: 24px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 5px;
-        }
-
-        .nickname {
-            font-size: 16px;
-            color: #64748b;
-            font-weight: 600;
-            background: #e0f2fe;
-            padding: 4px 16px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 30px;
-        }
-
-        .info-list {
-            text-align: left;
-            margin-bottom: 20px;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            padding: 12px 15px;
-            background: #f8fafc;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            transition: background 0.2s ease;
-        }
-
-        .info-item:hover {
-            background: #f1f5f9;
-        }
-
-        .info-item i {
-            font-size: 18px;
-            color: #0ea5e9;
-            width: 35px;
-            text-align: center;
-        }
-
-        .info-label {
-            font-weight: 600;
-            color: #475569;
-            width: 100px;
-        }
-
-        .info-value {
-            color: #334155;
-            flex: 1;
-        }
-
-        .footer {
-            margin-top: 25px;
-            font-size: 14px;
-            color: #94a3b8;
+        /* ตั้งค่าสำหรับการพิมพ์ (A4) */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            body {
+                background-color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            #print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                min-height: 100vh;
+            }
+            .no-print {
+                display: none !important;
+            }
         }
     </style>
 </head>
-<body>
+<body class="bg-slate-200 text-gray-800 antialiased py-8 flex justify-center items-start min-h-screen">
 
-    <div class="profile-card">
-        <div class="card-header">
-            <div class="avatar-container">
-                <i class="fa-solid fa-user-graduate"></i>
+    <!-- ปุ่มกดสำหรับ Print (ไม่แสดงตอนพิมพ์) -->
+    <button onclick="window.print()" class="no-print fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full shadow-lg transition-all flex items-center gap-2 z-50">
+        <i data-lucide="printer" class="w-5 h-5"></i> พิมพ์ / บันทึกเป็น PDF
+    </button>
+
+    <!-- A4 Container -->
+    <div id="print-container" class="bg-white w-[210mm] min-h-[297mm] shadow-2xl overflow-hidden relative flex flex-col">
+        
+        <!-- Header Section -->
+        <div class="bg-gradient-to-br from-blue-500 via-blue-600 to-blue-800 text-white p-10 relative">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mt-20 -mr-20"></div>
+            <div class="absolute bottom-0 left-10 w-32 h-32 bg-white opacity-5 rounded-full -mb-10"></div>
+            
+            <div class="flex items-center gap-8 relative z-10">
+                <!-- Avatar -->
+                <div class="w-32 h-32 rounded-full bg-white text-blue-600 flex items-center justify-center text-5xl font-bold shadow-lg border-4 border-blue-200 shrink-0">
+                    พ
+                </div>
+                <!-- Title Info -->
+                <div class="flex-1">
+                    <h1 class="text-3xl font-bold mb-1 tracking-wide">ด.ญ.วิชญาพร อภิชัย</h1>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xl font-medium bg-blue-400/30 px-3 py-1 rounded-full border border-blue-300/50">น้องเเพม (Pam)</span>
+                        <span class="text-blue-100 flex items-center gap-1"><i data-lucide="school" class="w-4 h-4"></i> โรงเรียนจอมทอง (ม.3/2)</span>
+                    </div>
+                    <!-- Motto -->
+                    <div class="mt-4 bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl inline-block shadow-sm relative">
+                        <i data-lucide="quote" class="w-8 h-8 text-blue-300/50 absolute top-2 right-4"></i>
+                        <p class="text-lg font-medium italic relative z-10">"ความสำเร็จอยู่ที่ไหน"</p>
+                        <p class="text-sm text-blue-200 mt-1 font-light">- คติประจำใจ -</p>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="card-body">
-            <h1 class="name">ด.ญ.วิชญาพร อภิชัย</h1>
-            <span class="nickname">ชื่อเล่น: น้องแพม</span>
-
-            <div class="info-list">
-                <div class="info-item">
-                    <i class="fa-solid fa-cake-candles"></i>
-                    <span class="info-label">วันเกิด</span>
-                    <span class="info-value">14 ธันวาคม 2554</span>
+        <!-- Main Content -->
+        <div class="p-10 flex-1 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNlNWFlZmMiIGZpbGwtb3BhY2l0eT0iMC40Ii8+PC9zdmc+')]">
+            
+            <div class="grid grid-cols-2 gap-8">
+                
+                <!-- Section 1: ข้อมูลส่วนตัว -->
+                <div class="col-span-1 bg-white rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(59,130,246,0.1)] border border-blue-50 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-blue-500"></div>
+                    <h2 class="text-xl font-bold text-blue-800 mb-5 flex items-center gap-2 border-b border-gray-100 pb-3">
+                        <i data-lucide="user" class="w-6 h-6 text-blue-500"></i> ข้อมูลส่วนตัว
+                    </h2>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center gap-3"><div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i data-lucide="cake" class="w-4 h-4"></i></div> <span class="font-medium w-20">วันเกิด:</span> 14 ธันวาคม 2554</li>
+                        <li class="flex items-center gap-3"><div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i data-lucide="contact" class="w-4 h-4"></i></div> <span class="font-medium w-20">เพศ:</span> หญิง</li>
+                        <li class="flex items-center gap-3"><div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i data-lucide="droplet" class="w-4 h-4"></i></div> <span class="font-medium w-20">กรุ๊ปเลือด:</span> O</li>
+                        <li class="flex items-center gap-3"><div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i data-lucide="star" class="w-4 h-4"></i></div> <span class="font-medium w-20">ราศี:</span> ธนู</li>
+                        <li class="flex items-center gap-3"><div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i data-lucide="map-pin" class="w-4 h-4"></i></div> <span class="font-medium w-20">ภูมิลำเนา:</span> เชียงใหม่</li>
+                        <li class="flex items-center gap-3"><div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i data-lucide="ruler" class="w-4 h-4"></i></div> <span class="font-medium w-20">ส่วนสูง:</span> 155 ซม.</li>
+                    </ul>
                 </div>
 
-                <div class="info-item">
-                    <i class="fa-solid fa-bowl-rice"></i>
-                    <span class="info-label">อาหารที่ชอบ</span>
-                    <span class="info-value">มาม่า 🍜</span>
+                <!-- Section 2: การศึกษา & ความสนใจ -->
+                <div class="col-span-1 bg-white rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(59,130,246,0.1)] border border-blue-50 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-blue-400"></div>
+                    <h2 class="text-xl font-bold text-blue-800 mb-5 flex items-center gap-2 border-b border-gray-100 pb-3">
+                        <i data-lucide="book-open" class="w-6 h-6 text-blue-500"></i> การศึกษา & กิจกรรม
+                    </h2>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start gap-3">
+                            <div class="bg-green-100 p-2 rounded-lg text-green-600 mt-1"><i data-lucide="check-circle" class="w-4 h-4"></i></div>
+                            <div><span class="font-medium block text-green-700">วิชาที่ชอบ:</span> คณิตศาสตร์</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-red-100 p-2 rounded-lg text-red-600 mt-1"><i data-lucide="x-circle" class="w-4 h-4"></i></div>
+                            <div><span class="font-medium block text-red-700">วิชาที่ยาก:</span> ภาษาอังกฤษ</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg text-blue-600 mt-1"><i data-lucide="leaf" class="w-4 h-4"></i></div>
+                            <div><span class="font-medium block">ชมรม/กิจกรรม:</span> พฤกษศาสตร์</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-purple-100 p-2 rounded-lg text-purple-600 mt-1"><i data-lucide="users" class="w-4 h-4"></i></div>
+                            <div><span class="font-medium block">เพื่อนสนิท:</span> กลุ่มคนฉลาด</div>
+                        </li>
+                    </ul>
                 </div>
 
-                <div class="info-item">
-                    <i class="fa-solid fa-palette"></i>
-                    <span class="info-label">สีที่ชอบ</span>
-                    <span class="info-value" style="color: #0ea5e9; font-weight: bold;">สีฟ้า 💙</span>
+                <!-- Section 3: ไลฟ์สไตล์แบบจัดเต็ม -->
+                <div class="col-span-2 bg-blue-50/80 rounded-2xl p-6 shadow-sm border border-blue-100">
+                    <h2 class="text-xl font-bold text-blue-800 mb-5 flex items-center gap-2 border-b border-blue-200 pb-3">
+                        <i data-lucide="heart" class="w-6 h-6 text-blue-500"></i> ไลฟ์สไตล์ความชอบ
+                    </h2>
+                    
+                    <div class="grid grid-cols-3 gap-6">
+                        <!-- Foods & Colors -->
+                        <div class="space-y-4">
+                            <div class="bg-white p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                <div class="bg-orange-100 p-2 rounded-full text-orange-500"><i data-lucide="soup" class="w-5 h-5"></i></div>
+                                <div><p class="text-xs text-gray-500 font-medium">อาหารโปรด</p><p class="font-semibold text-gray-800">มาม่า</p></div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                <div class="bg-blue-100 p-2 rounded-full text-blue-500"><i data-lucide="palette" class="w-5 h-5"></i></div>
+                                <div><p class="text-xs text-gray-500 font-medium">สีโปรด</p><p class="font-semibold text-blue-600">สีฟ้า</p></div>
+                            </div>
+                        </div>
+
+                        <!-- Entertainment -->
+                        <div class="space-y-4">
+                            <div class="bg-white p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                <div class="bg-pink-100 p-2 rounded-full text-pink-500"><i data-lucide="music" class="w-5 h-5"></i></div>
+                                <div><p class="text-xs text-gray-500 font-medium">เพลงที่ชอบ</p><p class="font-semibold text-gray-800 text-sm leading-tight">Illslick & <br>YOUNGOHM</p></div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                <div class="bg-indigo-100 p-2 rounded-full text-indigo-500"><i data-lucide="tv" class="w-5 h-5"></i></div>
+                                <div><p class="text-xs text-gray-500 font-medium">ซีรีส์/อนิเมะ</p><p class="font-semibold text-gray-800 text-sm leading-tight">โดเรม่อน, ชินจัง</p></div>
+                            </div>
+                        </div>
+
+                        <!-- Hobbies & Sport -->
+                        <div class="space-y-4">
+                            <div class="bg-white p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                <div class="bg-teal-100 p-2 rounded-full text-teal-500"><i data-lucide="gamepad-2" class="w-5 h-5"></i></div>
+                                <div><p class="text-xs text-gray-500 font-medium">งานอดิเรก</p><p class="font-semibold text-gray-800 text-sm leading-tight">อาบน้ำ, กินข้าว, <br>เล่นเกม</p></div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                <div class="bg-green-100 p-2 rounded-full text-green-500"><i data-lucide="activity" class="w-5 h-5"></i></div>
+                                <div><p class="text-xs text-gray-500 font-medium">กีฬา</p><p class="font-semibold text-gray-800">เเบดมินตัน</p></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="info-item">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span class="info-label">วิชาที่ชอบ</span>
-                    <span class="info-value">วิชาคอมพิวเตอร์ 💻, วิชาคณิตศาสตร์ ➗</span>
+                <!-- Section 4: ทักษะและความฝัน -->
+                <div class="col-span-2 flex flex-col sm:flex-row gap-6">
+                    <!-- Skills (Tags/Pills) -->
+                    <div class="flex-1 bg-white rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(59,130,246,0.1)] border border-blue-50">
+                        <h2 class="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-blue-500"></i> ทักษะโดดเด่น
+                        </h2>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-full text-sm font-medium shadow-md shadow-blue-500/30 flex items-center gap-1">
+                                <i data-lucide="brain" class="w-4 h-4"></i> ฉลาด
+                            </span>
+                            <!-- สามารถเพิ่ม Tag อื่นๆ ในอนาคตได้ตรงนี้ -->
+                        </div>
+                    </div>
+
+                    <!-- Dream (Highlight Card) -->
+                    <div class="flex-1 bg-gradient-to-br from-yellow-400 via-yellow-500 to-orange-500 rounded-2xl p-6 shadow-lg text-white flex flex-col justify-center items-center relative overflow-hidden">
+                        <i data-lucide="crown" class="w-20 h-20 absolute -right-4 -bottom-4 text-white opacity-20 transform -rotate-12"></i>
+                        <h2 class="text-lg font-semibold text-yellow-50 mb-1 flex items-center gap-2">
+                            <i data-lucide="target" class="w-5 h-5"></i> ความฝัน / อาชีพ
+                        </h2>
+                        <p class="text-3xl font-bold tracking-wider mt-2">"คนรวย"</p>
+                    </div>
                 </div>
 
-                <div class="info-item">
-                    <i class="fa-solid fa-user-group"></i>
-                    <span class="info-label">เพื่อนสนิท</span>
-                    <span class="info-value">แก้ม 👭</span>
-                </div>
-            </div>
-
-            <div class="footer">
-                <p>ยินดีที่ได้รู้จักค่ะ ✨</p>
             </div>
         </div>
+        
+        <!-- Footer / Border -->
+        <div class="h-4 bg-gradient-to-r from-blue-400 via-blue-600 to-blue-800 w-full mt-auto"></div>
     </div>
 
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
 </body>
 </html>
